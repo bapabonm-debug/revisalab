@@ -72,6 +72,6 @@ Lee [CONTRIBUTING.md](CONTRIBUTING.md) para avisar de un error o proponer un cam
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25472691.svg)](https://doi.org/10.5281/zenodo.25472691)
 
-Pabón Martinez, B. A. (2026). *RevisaLab: ecosistema en español para revisiones sistemáticas, de alcance y narrativas* (versión 0.9.1-beta) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25472691
+Pabón Martinez, B. A. (2026). *RevisaLab: ecosistema en español para revisiones sistemáticas, de alcance y narrativas* (versión 0.9.1-beta) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25494051
 
 Cita la versión que usaste: cada versión tiene su propio DOI en [Zenodo](https://doi.org/10.5281/zenodo.25472691). El DOI 10.5281/zenodo.25472691 lleva siempre a la versión más reciente. Ver también `CITATION.cff`.
