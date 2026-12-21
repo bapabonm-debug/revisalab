@@ -29,6 +29,8 @@ if (typeof screenPool === 'undefined') var screenPool = stage => uniqueRecords()
 
 // librerías de terceros necesarias (copias locales en vendor/)
 ctx.__fixtures = Object.fromEntries(fs.readdirSync(path.join(__dirname, 'fixtures')).map(f => [f, read('tests/fixtures/' + f)]));
+// resultados de metafor: los guardados o, en GitHub Actions, los recién calculados con R
+ctx.__metaforRef = read(process.env.METAFOR_REF || 'tests/metafor/referencia.json');
 const libs = ['vendor/papaparse.min.js'];
 const app = ['js/core.js', 'js/parsers.js', 'js/citations.js', 'js/meta.js', 'js/reviewers.js'];
 const tests = fs.readdirSync(__dirname).filter(f => f.endsWith('.test.js')).sort();
