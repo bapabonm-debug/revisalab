@@ -116,4 +116,4 @@ async function settingsModal() {
     }
   });
 }
-const REVISALAB_VERSION = '0.9.0-beta';
+const REVISALAB_VERSION = '0.9.1-beta';
