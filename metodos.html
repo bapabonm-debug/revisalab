@@ -85,10 +85,38 @@ Intervalo de predicción (k ≥ 3): μ ± t(0,975; k−2)·√(τ² + EE²)   (H
 </ol>
 <p>Se conserva el registro más completo (resumen, DOI, PDF…), se completan sus campos vacíos con los del duplicado y se anota en qué otras bases aparecía.</p>
 
-<h2>6. Diagrama PRISMA 2020</h2>
+<h2 id="priorizacion">6. Orden inteligente del cribado y regla de parada</h2>
+<p><b>Qué hace.</b> Ordena los registros pendientes para que veas antes los que más se parecen a los que has incluido. Aprende solo de tus decisiones, en tu navegador, y <b>nunca incluye ni excluye por su cuenta mientras cribas</b>. Con dos revisores, cada uno tiene su propio modelo, sin ver las decisiones del otro.</p>
+<p><b>Cómo.</b> Título, resumen y palabras clave se convierten en vectores TF-IDF de palabras y pares de palabras. Un clasificador SVM lineal, con más peso para los relevantes, se reentrena tras las decisiones. «Dudoso» cuenta como relevante. Hasta que hay al menos un incluido y un excluido, la cola se ordena por tus palabras clave.</p>
+<p><b>Cuándo parar.</b> Se usa el contraste estadístico de Callaghan y Müller-Hansen (2020), <i>Syst Rev</i> 9:273, en su versión para registros ordenados. La hipótesis nula es que has encontrado menos del 95 % (o del 90 %, si eliges ese objetivo) de los relevantes. La regla se cumple con p &lt; 0,05. Solo cuentan como muestra las decisiones tomadas siguiendo el orden del modelo. Al cerrar el cribado, los registros sin revisar pasan a la casilla «no elegibles por herramientas de automatización» del diagrama PRISMA.</p>
+<h3>Resultados con revisiones reales</h3>
+<p>Se simuló el cribado de 7 revisiones publicadas de SYNERGY v1.0 (De Bruin et al., 2023, <a href="https://doi.org/10.34894/HE6NAQ">10.34894/HE6NAQ</a>) que no se usaron para ajustar el modelo, 5 veces cada una. Cada simulación empezó con un estudio relevante y uno no relevante ya conocidos.</p>
+<table>
+<tr><th rowspan="2">Revisión</th><th rowspan="2">Registros</th><th rowspan="2">Relevantes</th><th rowspan="2">Trabajo ahorrado (WSS@95)</th><th colspan="2">Parada, objetivo 95 %</th><th colspan="2">Parada, objetivo 90 %</th></tr>
+<tr><th>Cribado</th><th>Hallados (mínimo)</th><th>Cribado</th><th>Hallados (mínimo)</th></tr>
+<tr><td>Bos 2018</td><td class="num">4878</td><td class="num">10</td><td class="num">87 %</td><td class="num">99 %</td><td class="num">100 %</td><td class="num">81 %</td><td class="num">100 %</td></tr>
+<tr><td>Donners 2021</td><td class="num">258</td><td class="num">15</td><td class="num">54 %</td><td class="num">99 %</td><td class="num">100 %</td><td class="num">88 %</td><td class="num">100 %</td></tr>
+<tr><td>Hall 2012</td><td class="num">8793</td><td class="num">104</td><td class="num">92 %</td><td class="num">43 %</td><td class="num">99,0 %</td><td class="num">26 %</td><td class="num">99,0 %</td></tr>
+<tr><td>Menon 2022</td><td class="num">975</td><td class="num">74</td><td class="num">58 %</td><td class="num">86 %</td><td class="num">98,6 %</td><td class="num">63 %</td><td class="num">97,3 %</td></tr>
+<tr><td>Moran 2021</td><td class="num">5214</td><td class="num">111</td><td class="num">16 %</td><td class="num">92 %</td><td class="num">99,1 %</td><td class="num">90 %</td><td class="num">99,1 %</td></tr>
+<tr><td>Van der Waal 2022</td><td class="num">1970</td><td class="num">33</td><td class="num">71 %</td><td class="num">89 %</td><td class="num">100 %</td><td class="num">73 %</td><td class="num">100 %</td></tr>
+<tr><td>Walker 2018</td><td class="num">48 375</td><td class="num">762</td><td class="num">71 %</td><td class="num">52 %</td><td class="num">99,0 %</td><td class="num">35 %</td><td class="num">97,6 %</td></tr>
+<tr><td><b>Media</b></td><td class="num"></td><td class="num"></td><td class="num"><b>64 %</b></td><td class="num"><b>80 %</b></td><td class="num"></td><td class="num"><b>65 %</b></td><td class="num"></td></tr>
+</table>
+<p>«Trabajo ahorrado» compara con cribar al azar hasta encontrar el 95 % de los relevantes, algo que solo se sabe a posteriori. En la práctica, el ahorro real es el de la regla de parada, que es menor porque exige pruebas de que no falta casi nada.</p>
+<p><b>Limitaciones.</b></p>
+<ul>
+<li>El ahorro varía mucho: en Moran 2021 el orden apenas ayudó.</li>
+<li>Con menos de unos 20 relevantes, la regla suele exigir revisar casi todo.</li>
+<li>La regla no garantiza que no falte ningún estudio. Comprueba siempre que tus estudios clave están incluidos.</li>
+<li>En las simulaciones, «relevante» es lo incluido tras el texto completo, y casi todos los textos están en inglés. No se ha medido con registros en español ni con decisiones reales de título y resumen.</li>
+</ul>
+<p>Código y datos: <a href="https://github.com/bapabonm-debug/revisalab/tree/main/tests/priorizacion">tests/priorizacion</a>.</p>
+
+<h2>7. Diagrama PRISMA 2020</h2>
 <p>Las cuentas se calculan a partir de las decisiones: identificados por base de datos y registro, duplicados eliminados, cribados, excluidos en título/resumen, buscados a texto completo, no recuperados, evaluados, excluidos con su motivo e incluidos. Los registros de otros métodos (búsqueda de citas, webs, expertos) van en la columna derecha. Las pruebas automáticas comprueban que cribados − excluidos = buscados y que evaluados − excluidos = incluidos.</p>
 
-<h2>7. Limitaciones conocidas</h2>
+<h2>8. Limitaciones conocidas</h2>
 <ul>
 <li>No se ofrecen todavía metaanálisis de proporciones, de diagnóstico (bivariado), en red ni de datos individuales; para ellos, usa metafor, mada o netmeta.</li>
 <li>La validación cubre los casos descritos arriba, no todos los posibles. En metaanálisis con muy pocos estudios (k = 2–3), τ² es muy imprecisa con cualquier método.</li>

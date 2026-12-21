@@ -69,7 +69,7 @@ function defaultState() {
     search: { blocks: [], notTerms: [], limits: { from: '', to: '', langs: [], humans: false, filter: 'none' } },
     settings: { citeStyle: 'apa', refsAllIncluded: false, doubleSpace: true, lineNumbers: true, font: 'Times New Roman', lang: 'es',
       dualReview: false, reviewers: ['Revisor 1', 'Revisor 2'], activeReviewer: 0, blind: true, journal: 'none', journalCustom: {}, tourDone: false, extraChecklist: '' },
-    tags: [], protocol: { reg: '', f: {} }, plan: { start: '', phases: {} }, log: { ta: {}, ft: {} }, timing: { ta: { n: 0, ms: 0 }, ft: { n: 0, ms: 0 } },
+    tags: [], prio: { target: 0.95, seq: [0, 0], closed: null }, protocol: { reg: '', f: {} }, plan: { start: '', phases: {} }, log: { ta: {}, ft: {} }, timing: { ta: { n: 0, ms: 0 }, ft: { n: 0, ms: 0 } },
     tab: 'inicio', screenStage: 'ta'
   };
 }
@@ -116,9 +116,10 @@ function stats() {
   const possible = S.dedup.pairs.filter(p => !S.dedup.decisions[p.key]).length;
   const u = main.filter(r => r.dup !== 'duplicate');
   const pe = S.prismaExtra;
-  const screened = Math.max(0, u.length - (+pe.automation || 0) - (+pe.otherRemoved || 0));
+  const auto = u.filter(r => r.auto).length; // cerrados por la regla de parada, sin evaluación humana
+  const screened = Math.max(0, u.length - auto - (+pe.automation || 0) - (+pe.otherRemoved || 0));
   const taInc = u.filter(r => r.ta === 'include').length;
-  const taExc = u.filter(r => r.ta === 'exclude').length;
+  const taExc = u.filter(r => r.ta === 'exclude' && !r.auto).length;
   const taMaybe = u.filter(r => r.ta === 'maybe').length;
   const taPending = u.filter(r => !r.ta).length;
   const sought = u.filter(r => r.ta === 'include').length;
@@ -138,7 +139,7 @@ function stats() {
   const oInc = ou.filter(r => r.ft === 'include').length;
   return {
     total: recs.length, dbN, regN, byDb, byReg, dups, possible, unique: u.length, screened,
-    taInc, taExc, taMaybe, taPending, sought, notRetrieved, assessed, ftExc: ftExcRecs.length, reasons, ftInc, ftPending,
+    auto, taInc, taExc, taMaybe, taPending, sought, notRetrieved, assessed, ftExc: ftExcRecs.length, reasons, ftInc, ftPending,
     other: { n: other.length, sought: oSought, notRetrieved: oNot, assessed: oSought - oNot, exc: oExc.length, reasons: oReasons, inc: oInc },
     included: ftInc + oInc, withPdf: recs.filter(r => r.pdf).length,
     robDone: includedRecords().filter(r => r.rob && r.rob.overall).length

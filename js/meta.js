@@ -293,6 +293,7 @@ function resolveVotes(r, k) {
 function setVote(r, k, A, d, reason) {
   r.votes = r.votes || {}; r.votes[k] = r.votes[k] || {};
   if (d) r.votes[k][A] = d; else delete r.votes[k][A];
+  if (k === 'ta') delete r.auto; // una decisión humana sustituye al cierre automático
   if (k === 'ft') { r.votes.ftReason = r.votes.ftReason || {}; r.votes.ftReason[A] = reason || ''; }
   if (r.res && r.res[k] && !d) delete r.res[k];
   resolveVotes(r, k);

@@ -23,7 +23,7 @@ TABS.push({
     const stage = S.screenStage; const k = decKey(stage);
     const pool = screenPool(stage);
     const ST = S.settings; const dual = ST.dualReview; const A = ST.activeReviewer || 0; const RV = ST.reviewers;
-    const mine = r => dual ? (((r.votes || {})[k] || {})[A] || null) : r[k];
+    const mine = r => k === 'ta' && r.auto ? 'exclude' : dual ? (((r.votes || {})[k] || {})[A] || null) : r[k];
     const other = r => (((r.votes || {})[k] || {})[1 - A] || null);
     const counts = { pending: pool.filter(r => !mine(r)).length, include: pool.filter(r => mine(r) === 'include').length, exclude: pool.filter(r => mine(r) === 'exclude').length, maybe: pool.filter(r => mine(r) === 'maybe').length, notretrieved: pool.filter(r => mine(r) === 'notretrieved').length, conflict: dual ? pool.filter(r => isConflict(r, k)).length : 0 };
     if (!dual && CV.filter === 'conflict') CV.filter = 'pending';
@@ -33,6 +33,15 @@ TABS.push({
     if (CV.q) list = list.filter(r => (r.title + ' ' + r.abstract + ' ' + r.authors.join(' ')).toLowerCase().includes(CV.q.toLowerCase()));
     if (CV.tag) list = list.filter(r => CV.tag === '__none' ? !(r.tags || []).length : (r.tags || []).includes(CV.tag));
     const RS = new Map(pool.map(r => [r.id, relScore(r)]));
+    const smart = CV.sort === 'ia' && stage === 'ta'; const slot = prioSlot(); let trained = false;
+    if (smart) {
+      const R = prioReady(prioLabels(pool, slot)) && PR.rank[slot]; trained = !!R;
+      list = [...list].sort(R ? (a, b) => (R.map.get(b.id) ?? -9) - (R.map.get(a.id) ?? -9) : (a, b) => RS.get(b.id) - RS.get(a.id));
+      prioUpdate(pool, slot, err => { // al terminar de aprender, reordena sin interrumpir a quien escribe
+        if (err) { CV.sort = 'rel'; toast('No se pudo usar el orden inteligente; se ordena por palabras clave', 'err'); }
+        if (S.tab === 'cribado' && !$('.modal-bg') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
+      });
+    }
     if (CV.sort === 'rel') list = [...list].sort((a, b) => RS.get(b.id) - RS.get(a.id)); else if (CV.sort === 'year') list = [...list].sort((a, b) => String(b.year).localeCompare(String(a.year)));
     let cur = list.find(r => r.id === CV.cur) || list[0];
     CV.cur = cur ? cur.id : null;
@@ -60,6 +69,7 @@ TABS.push({
       </div></div>
     <div class="card" style="padding:12px 16px"><div class="row"><b>${dual ? esc(RV[A]) + ': ' : ''}${done} de ${pool.length} evaluados</b><div class="progress" style="flex:1;min-width:200px"><div style="width:${pct}%"></div></div><b>${pct}%</b>
       <span class="tag">${ic('clock')} Pendientes ${counts.pending}</span><span class="tag ok">${ic('check')} Incluidos ${counts.include}</span><span class="tag bad">${ic('x')} Excluidos ${counts.exclude}</span>${stage === 'ta' ? `<span class="tag warn">${ic('help-circle')} Dudosos ${counts.maybe}</span>` : `<span class="tag">${ic('file-x')} No recuperados ${counts.notretrieved}</span>`}</div></div>
+    ${smart && pool.length ? prioPanel(pool, trained) : ''}
     ${!pool.length ? `<div class="card empty">${ic(stage === 'ta' ? 'inbox' : 'file-search')}<div>${stage === 'ta' ? 'No hay registros únicos para cribar. Importa datos primero.' : 'Aún no hay registros incluidos en la fase 1.'}</div><button class="btn pri" style="margin-top:10px" data-go="${stage === 'ta' ? 'datos' : 'cribado'}" ${stage === 'ft' ? 'data-stage2="ta"' : ''}>${ic('arrow-right')} ${stage === 'ta' ? 'Ir a Datos crudos' : 'Ir a la fase 1'}</button></div>` : `
     <div class="scr-layout">
       <div>
@@ -76,7 +86,7 @@ TABS.push({
       </div>
       <div>
         ${cur ? `<div class="rec-card">
-          <div class="row"><span class="tag">${esc(cur.source)}</span>${cur.year ? `<span class="tag info">${esc(cur.year)}</span>` : ''}${mine(cur) ? `<span class="tag ${mine(cur) === 'include' ? 'ok' : mine(cur) === 'exclude' ? 'bad' : 'warn'}">${dual ? esc(RV[A]) + ': ' : ''}${lbl[mine(cur)]}</span>` : ''}${dual && other(cur) && (!ST.blind || mine(cur)) ? `<span class="tag">${esc(RV[1 - A])}: ${lbl[other(cur)]}</span>` : ''}${dual && cur[k] ? `<span class="tag pri">Final: ${lbl[cur[k]]}</span>` : ''}<span class="sp"></span>
+          <div class="row"><span class="tag">${esc(cur.source)}</span>${cur.year ? `<span class="tag info">${esc(cur.year)}</span>` : ''}${mine(cur) ? `<span class="tag ${mine(cur) === 'include' ? 'ok' : mine(cur) === 'exclude' ? 'bad' : 'warn'}">${dual ? esc(RV[A]) + ': ' : ''}${lbl[mine(cur)]}</span>` : ''}${dual && other(cur) && (!ST.blind || mine(cur)) ? `<span class="tag">${esc(RV[1 - A])}: ${lbl[other(cur)]}</span>` : ''}${k === 'ta' && cur.auto ? '<span class="tag">Sin revisar: cerrado por la regla de parada</span>' : ''}${dual && cur[k] && !cur.auto ? `<span class="tag pri">Final: ${lbl[cur[k]]}</span>` : ''}<span class="sp"></span>
             <span class="small muted">${list.indexOf(cur) + 1} / ${list.length}</span>
             <button class="icon-btn" id="prevR">${ic('chevron-left')}</button><button class="icon-btn" id="nextR">${ic('chevron-right')}</button></div>
           <div class="rt">${highlight(cur.title)}</div>
@@ -109,7 +119,7 @@ TABS.push({
       <div class="card" style="padding:12px">
         <div class="seg" style="display:flex;flex-wrap:wrap;margin-bottom:8px">${[['pending', 'Pendientes'], ['all', 'Todos'], ['include', 'Incl.'], ['exclude', 'Excl.'], [stage === 'ta' ? 'maybe' : 'notretrieved', stage === 'ta' ? 'Dudosos' : 'No recup.'], ...(dual ? [['conflict', `Conflictos (${counts.conflict})`]] : [])].map(([f, n]) => `<button data-flt="${f}" class="${CV.filter === f ? 'on' : ''}" style="padding:4px 8px;font-size:12px">${n}</button>`).join('')}</div>
         <input class="inp" id="cq" placeholder="Filtrar…" value="${esc(CV.q)}" style="margin-bottom:8px">
-        <div class="row nowrap" style="gap:6px;margin-bottom:8px"><select class="inp" id="cSort" style="font-size:12.5px" title="Orden de la cola"><option value="orig" ${CV.sort === 'orig' ? 'selected' : ''}>Orden original</option><option value="rel" ${CV.sort === 'rel' ? 'selected' : ''}>Más relevantes primero</option><option value="year" ${CV.sort === 'year' ? 'selected' : ''}>Más recientes primero</option></select>
+        <div class="row nowrap" style="gap:6px;margin-bottom:8px"><select class="inp" id="cSort" style="font-size:12.5px" title="Orden de la cola"><option value="orig" ${CV.sort === 'orig' ? 'selected' : ''}>Orden original</option>${stage === 'ta' ? `<option value="ia" ${CV.sort === 'ia' ? 'selected' : ''}>Orden inteligente (aprende de ti)</option>` : ''}<option value="rel" ${CV.sort === 'rel' ? 'selected' : ''}>Por palabras clave</option><option value="year" ${CV.sort === 'year' ? 'selected' : ''}>Más recientes primero</option></select>
           <select class="inp" id="cTag" style="font-size:12.5px" title="Filtrar por etiqueta"><option value="">Todas las etiquetas</option>${(S.tags || []).map(t => `<option value="${t.id}" ${CV.tag === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}<option value="__none" ${CV.tag === '__none' ? 'selected' : ''}>Sin etiqueta</option></select></div>
         <div class="queue">${list.slice(0, 400).map(r => `<div class="q-item ${cur && r.id === cur.id ? 'on' : ''}" data-r="${r.id}"><span class="dot ${dual && isConflict(r, k) ? 'maybe' : (mine(r) || '')}"></span><span>${esc(r.title.slice(0, 110))}${(r.tags || []).map(id => tagById(id)).filter(Boolean).map(t => ` <b style="color:${t.color}">●</b>`).join('')}</span>${CV.sort === 'rel' ? `<span class="rel ${RS.get(r.id) > 4 ? 'hi' : RS.get(r.id) < 0 ? 'lo' : ''}">${RS.get(r.id)}</span>` : ''}</div>`).join('')}${list.length > 400 ? `<div class="small muted">… y ${list.length - 400} más</div>` : ''}</div>
       </div>
@@ -130,6 +140,7 @@ TABS.push({
     const fo = $('#ftOA', v); if (fo) fo.onclick = fullTextModal;
     const et = $('#exclTbl', v); if (et) et.onclick = () => { if (!S.figures.find(f => f.type === 'excluded')) addFigure('excluded'); toast('Tabla de estudios excluidos disponible en las figuras del manuscrito'); };
     if (!pool.length) return;
+    if (smart) prioBind(v, pool);
     $$('[data-flt]', v).forEach(b => b.onclick = () => { CV.filter = b.dataset.flt; CV.cur = null; render(); });
     $('#cSort', v).onchange = e => { CV.sort = e.target.value; CV.cur = null; render(); };
     $('#cTag', v).onchange = e => { CV.tag = e.target.value; CV.cur = null; render(); };
@@ -158,13 +169,18 @@ TABS.push({
     const decide = d => {
       if (stage === 'ft' && d === 'exclude' && !(dual ? ($('#reason').value) : cur.ftReason)) { toast('Selecciona un motivo de exclusión', 'err'); $('#reason').focus(); return; }
       if (d) logDecision(k);
+      if (k === 'ta') { // solo cuenta como «orden del modelo» si estaba entre los primeros de la cola sin filtros
+        if (!d && cur.auto) cur.ta = null;
+        if (d) prioMark(cur, slot, smart && trained && CV.filter === 'pending' && !CV.q && !CV.tag && (idx < 10 || cur.id === CV.aiPick)); else prioUnmark(cur, slot);
+      }
       if (dual) setVote(cur, k, A, d || null, stage === 'ft' ? $('#reason').value.replace('__new', '') : '');
       else { cur[k] = d || null; if (stage === 'ta' && d !== 'include') cur.ft = null; }
       save();
       // avanzar al siguiente pendiente
       const nextList = list.filter(r => r !== cur);
-      const nxt = CV.filter === 'pending' ? (nextList[idx] || nextList[idx - 1]) : (list[idx + 1] || cur);
-      CV.cur = nxt ? nxt.id : null; render(); renderNav();
+      // orden inteligente: el siguiente es el primero de la cola; el registro en pantalla no cambia aunque el modelo se reentrene
+      const nxt = smart && CV.filter === 'pending' ? nextList[0] : CV.filter === 'pending' ? (nextList[idx] || nextList[idx - 1]) : (list[idx + 1] || cur);
+      CV.cur = nxt ? nxt.id : null; CV.aiPick = smart && trained && !CV.q && !CV.tag ? CV.cur : null; render(); renderNav();
     };
     $$('[data-dec]', v).forEach(b => b.onclick = () => decide(b.dataset.dec));
     $$('[data-res]', v).forEach(b => b.onclick = () => {

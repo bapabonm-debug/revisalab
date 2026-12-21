@@ -7,9 +7,9 @@ const DEC_TYPE = 'revisalab-decisiones';
 
 function reviewerPackage() {
   const P = JSON.parse(JSON.stringify(S));
-  P.records.forEach(r => { ['ta', 'ft'].forEach(k => r[k] = null); r.ftReason = ''; r.taNote = ''; r.ftNote = ''; delete r.votes; delete r.res; delete r.pre; delete r.tags; delete r.quotes; r.extraction = {}; r.rob = null; r.pdf = null; });
+  P.records.forEach(r => { ['ta', 'ft'].forEach(k => r[k] = null); r.ftReason = ''; r.taNote = ''; r.ftNote = ''; delete r.votes; delete r.sq; delete r.auto; delete r.res; delete r.pre; delete r.tags; delete r.quotes; r.extraction = {}; r.rob = null; r.pdf = null; });
   P.settings = Object.assign(P.settings, { dualReview: true, activeReviewer: 1, blind: true, tourDone: true });
-  P.manuscript = {}; P.figures = []; P.meta = { analyses: [], cur: null }; P.grade = []; P.log = { ta: {}, ft: {} }; P.timing = { ta: { n: 0, ms: 0 }, ft: { n: 0, ms: 0 } };
+  P.manuscript = {}; P.figures = []; P.meta = { analyses: [], cur: null }; P.grade = []; P.prio = defaultState().prio; P.log = { ta: {}, ft: {} }; P.timing = { ta: { n: 0, ms: 0 }, ft: { n: 0, ms: 0 } };
   P.reviewerPackage = { created: new Date().toISOString(), from: S.settings.reviewers[0], for: S.settings.reviewers[1] };
   download(slug(S.project.title || 'proyecto') + '_para_' + slug(S.settings.reviewers[1]) + '.json', JSON.stringify(P), 'application/json');
   toast('Paquete creado: envíaselo al segundo revisor. No contiene tus decisiones, notas ni PDF.');
@@ -18,7 +18,7 @@ function exportDecisions() {
   const slot = S.settings.activeReviewer || 0; const name = S.settings.reviewers[slot];
   const list = S.records.filter(r => r.dup !== 'duplicate').map(r => {
     const v = r.votes || {}; const ta = (v.ta || {})[slot] || (S.settings.dualReview ? null : r.ta); const ft = (v.ft || {})[slot] || (S.settings.dualReview ? null : r.ft);
-    return ta || ft ? { id: r.id, doi: normDoi(r.doi), pmid: r.pmid || '', t: normTitle(r.title).slice(0, 200), ta, ft, reason: ((v.ftReason || {})[slot]) || (S.settings.dualReview ? '' : r.ftReason) || '' } : null;
+    return ta || ft ? { id: r.id, doi: normDoi(r.doi), pmid: r.pmid || '', t: normTitle(r.title).slice(0, 200), ta, ft, sq: (r.sq || {})[S.settings.dualReview ? slot : 0], reason: ((v.ftReason || {})[slot]) || (S.settings.dualReview ? '' : r.ftReason) || '' } : null;
   }).filter(Boolean);
   if (!list.length) return toast('Aún no has tomado decisiones que exportar', 'info');
   download(`decisiones_${slug(name)}_${today()}.json`, JSON.stringify({ type: DEC_TYPE, version: 1, reviewer: name, project: S.project.title, exported: new Date().toISOString(), n: list.length, decisions: list }), 'application/json');
@@ -35,6 +35,7 @@ function importDecisions(json, slot) {
   let matched = 0, unmatched = 0, changed = 0;
   json.decisions.forEach(d => {
     const r = matchDecision(d, idx); if (!r) { unmatched++; return; } matched++;
+    if (Array.isArray(d.sq) && Number.isFinite(d.sq[0])) (r.sq = r.sq || {})[slot] = [d.sq[0], d.sq[1] ? 1 : 0]; // orden de cribado, para la regla de parada
     ['ta', 'ft'].forEach(k => {
       const val = d[k]; if (!ALLOWED[k].includes(val)) return;
       const before = ((r.votes || {})[k] || {})[slot];

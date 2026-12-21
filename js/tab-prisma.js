@@ -30,7 +30,7 @@ TABS.push({
           <label class="row small"><input type="checkbox" id="showOther" ${showOther ? 'checked' : ''}> Mostrar columna “Otros métodos”</label>
           <label class="f">Etiqueta de otros métodos</label><input class="inp" id="oLabel" value="${esc(pe.otherIdentifiedLabel)}">
           <div class="grid g2" style="gap:8px">
-            <div><label class="f">Eliminados por automatización</label><input class="inp" type="number" min="0" id="pAuto" value="${pe.automation}"></div>
+            <div><label class="f">Eliminados por automatización</label><input class="inp" type="number" min="0" id="pAuto" value="${pe.automation}">${stats().auto ? `<div class="small muted">+ ${stats().auto} por la regla de parada del cribado</div>` : ''}</div>
             <div><label class="f">Eliminados por otros motivos</label><input class="inp" type="number" min="0" id="pOthRem" value="${pe.otherRemoved}"></div></div>
           <hr class="sep">
           <label class="row small"><input type="checkbox" id="ovr" ${pe.override ? 'checked' : ''}> <b>Sobrescribir valores manualmente</b></label>

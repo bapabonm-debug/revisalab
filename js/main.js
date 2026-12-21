@@ -114,7 +114,7 @@ async function init() {
 function mergeState(saved) {
   const d = defaultState();
   const st = Object.assign(d, saved, { project: Object.assign(d.project, saved.project), settings: Object.assign(d.settings, saved.settings), prismaExtra: Object.assign(d.prismaExtra, saved.prismaExtra),
-    meta: Object.assign(d.meta, saved.meta), swim: Object.assign(d.swim, saved.swim), search: Object.assign(d.search, saved.search),
+    meta: Object.assign(d.meta, saved.meta), swim: Object.assign(d.swim, saved.swim), prio: Object.assign(d.prio, saved.prio), search: Object.assign(d.search, saved.search),
     protocol: Object.assign(d.protocol, saved.protocol), plan: Object.assign(d.plan, saved.plan), log: Object.assign(d.log, saved.log), timing: Object.assign(d.timing, saved.timing) });
   st.project.prismaS = Object.assign(defaultState().project.prismaS, st.project.prismaS);
   st.search.limits = Object.assign(defaultState().search.limits, st.search.limits);

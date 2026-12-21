@@ -25,7 +25,7 @@ const PL = {
 function prismaNumbers() {
   const st = stats(); const pe = S.prismaExtra;
   const auto = {
-    db: st.dbN, reg: st.regN, byDb: st.byDb, byReg: st.byReg, dups: st.dups, automation: +pe.automation || 0, otherRemoved: +pe.otherRemoved || 0,
+    db: st.dbN, reg: st.regN, byDb: st.byDb, byReg: st.byReg, dups: st.dups, automation: (+pe.automation || 0) + st.auto, otherRemoved: +pe.otherRemoved || 0,
     screened: st.screened, excluded: st.taExc + (st.taMaybe || 0) * 0, sought: st.sought, notRetrieved: st.notRetrieved, assessed: st.assessed,
     reasons: st.reasons, included: st.included, reports: st.included,
     oIdent: st.other.n, oSought: st.other.sought, oNot: st.other.notRetrieved, oAssessed: st.other.assessed, oReasons: st.other.reasons

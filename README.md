@@ -14,7 +14,7 @@ RevisaLab funciona por completo en el navegador: no tiene servidor, cuentas ni a
 - **Proyecto y protocolo:** tipo de revisión, pregunta (PICO, PICOS, PECO, PCC, SPIDER) y protocolo con los campos de PROSPERO y OSF, exportable a Word.
 - **Búsqueda:** constructor de ecuaciones para 8 bases, recuento en vivo de PubMed, sugerencias MeSH y texto de métodos PRISMA-S.
 - **Importación:** RIS, BibTeX, PubMed/MEDLINE, Web of Science, CSV/XLS de Scopus y BVS/LILACS, y PDF. Detecta duplicados y busca citas hacia atrás y hacia delante.
-- **Cribado:** título/resumen y texto completo, atajos de teclado, etiquetas y orden por relevancia. Doble revisor con conflictos y kappa de Cohen, también con cada revisor en su propio equipo.
+- **Cribado:** título/resumen y texto completo, atajos de teclado, etiquetas y orden inteligente que aprende de tus decisiones, con regla de parada estadística ([resultados](https://bapabonm-debug.github.io/revisalab/metodos.html#priorizacion)). Doble revisor con conflictos y kappa de Cohen, también con cada revisor en su propio equipo.
 - **Diagrama PRISMA 2020 / PRISMA-ScR** automático.
 - **Extracción:** visor de PDF con citas enlazadas a las variables y modo traslacional para estudios en animales.
 - **Riesgo de sesgo y lectura crítica:** RoB 2, ROBINS-I, NOS, CASP, JBI, QUADAS-2, AMSTAR 2, SYRCLE y SANRA.
@@ -45,6 +45,7 @@ Las pruebas cubren:
 - los importadores y la deduplicación de 10 000 registros;
 - las cuentas del diagrama PRISMA;
 - el kappa de Cohen;
+- el orden inteligente del cribado y su regla de parada;
 - la fusión de decisiones entre revisores.
 
 GitHub Actions las ejecuta en cada cambio y vuelve a calcular los valores de referencia con R y metafor.
