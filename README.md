@@ -57,4 +57,8 @@ Las claves se guardan solo en el navegador del usuario.
 
 ## Cómo citar
 
-Ver `CITATION.cff`. Cita la versión que usaste. Cuando exista, usa el DOI de Zenodo de cada versión publicada.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25472691.svg)](https://doi.org/10.5281/zenodo.25472691)
+
+Pabón Martinez, B. A. (2026). *RevisaLab: ecosistema en español para revisiones sistemáticas, de alcance y narrativas* (versión 0.9.0-beta) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25472692
+
+Cita la versión que usaste: cada versión tiene su propio DOI en [Zenodo](https://doi.org/10.5281/zenodo.25472691). El DOI 10.5281/zenodo.25472691 lleva siempre a la versión más reciente. Ver también `CITATION.cff`.
