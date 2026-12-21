@@ -6,11 +6,12 @@ suppressPackageStartupMessages({ library(metafor); library(jsonlite) })
 args <- commandArgs(trailingOnly = TRUE)
 salida <- if (length(args)) args[1] else "tests/metafor/referencia.json"
 # metafor detiene REML en 1e-5 por defecto: se afina para poder comparar a 1e-6
-CTRL <- list(threshold = 1e-13, maxiter = 10000)
+# (tolerancia proporcional a la escala de los datos, para que el algoritmo converja)
+control_reml <- function(yi) list(threshold = 1e-10 * max(1, var(yi)), maxiter = 10000)
 
 ajustar <- function(yi, vi, metodo, hk = FALSE) {
   if (metodo %in% c("REML", "DL")) {
-    ctrl <- if (metodo == "REML") CTRL else list()
+    ctrl <- if (metodo == "REML") control_reml(yi) else list()
     rma(yi, vi, method = metodo, test = if (hk) "knha" else "z", control = ctrl)
   } else rma(yi, vi, method = "FE")
 }
