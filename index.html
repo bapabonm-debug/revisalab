@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>RevisaLab · Revisiones sistemáticas, de alcance y narrativas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+<!-- Librerías de terceros alojadas en el propio sitio (versiones fijadas; ver vendor/LICENSES.md) -->
+<script src="vendor/lucide.min.js"></script>
+<script src="vendor/papaparse.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/docx.umd.js"></script>
+<script src="vendor/jszip.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo"><i data-lucide="microscope"></i></div>
+      <div><div class="brand-name">RevisaLab</div><div class="brand-sub">Ecosistema de revisiones <span class="beta-tag" title="Versión beta pública: comprueba siempre los resultados antes de publicarlos">beta</span></div></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div id="saveStatus" class="save-status"><i data-lucide="cloud-check"></i> Guardado local</div>
+    </div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <div class="top-left">
+        <input id="projTitle" class="proj-title" placeholder="Título de tu revisión…">
+        <span id="typePill" class="pill"></span>
+      </div>
+      <div class="top-right">
+        <button class="btn ghost" id="btnNew" title="Nuevo proyecto"><i data-lucide="file-plus"></i><span>Nuevo</span></button>
+        <button class="btn ghost" id="btnOpen" title="Abrir proyecto (.json)"><i data-lucide="folder-open"></i><span>Abrir</span></button>
+        <button class="btn ghost" id="btnSave" title="Descargar copia del proyecto (.json)"><i data-lucide="download"></i><span>Copia</span></button>
+        <button class="btn ghost" id="btnVersions" title="Historial de versiones y copias automáticas"><i data-lucide="history"></i><span>Versiones</span></button>
+        <button class="btn ghost" id="btnDemo" title="Cargar datos de ejemplo"><i data-lucide="flask-conical"></i><span>Demo</span></button>
+        <button class="btn ghost" id="btnSettings" title="Ajustes: conexiones, copias de seguridad y privacidad"><i data-lucide="settings"></i><span>Ajustes</span></button>
+        <button class="btn ghost" id="btnHelp" title="Ayuda de esta pestaña y tutorial"><i data-lucide="circle-help"></i><span>Ayuda</span></button>
+        <input type="file" id="openFile" accept=".json,.zip" hidden>
+      </div>
+    </header>
+    <div id="nextStep"></div>
+    <section id="view"></section>
+  </main>
+</div>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/launch.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/parsers.js"></script>
+<script src="js/citations.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/pdfviewer.js"></script>
+<script src="js/net.js"></script>
+<script src="js/reviewers.js"></script>
+<script src="js/workflow.js"></script>
+<script src="js/help.js"></script>
+<script src="js/tab-inicio.js"></script>
+<script src="js/tab-protocolo.js"></script>
+<script src="js/tab-busqueda.js"></script>
+<script src="js/tab-datos.js"></script>
+<script src="js/tab-cribado.js"></script>
+<script src="js/tab-prisma.js"></script>
+<script src="js/tab-extraccion.js"></script>
+<script src="js/tab-sesgo.js"></script>
+<script src="js/tab-sintesis.js"></script>
+<script src="js/tab-manuscrito.js"></script>
+<script src="js/tab-referencias.js"></script>
+<script src="js/tab-progreso.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

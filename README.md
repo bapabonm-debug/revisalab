@@ -1,0 +1,60 @@
+# RevisaLab
+
+**Ecosistema en español para revisiones sistemáticas, de alcance (scoping) y narrativas**, de la pregunta al manuscrito, en un solo lugar y gratis.
+Versión **0.9.0-beta**.
+
+**Úsalo en línea:** https://bapabonm-debug.github.io/revisalab/ · **Código fuente:** https://github.com/bapabonm-debug/revisalab
+
+RevisaLab funciona por completo en el navegador: no tiene servidor, cuentas ni analítica, y tus datos no salen de tu equipo.
+
+## Qué incluye
+
+- **Proyecto y protocolo:** tipo de revisión, pregunta (PICO, PICOS, PECO, PCC, SPIDER) y protocolo con los campos de PROSPERO y OSF, exportable a Word.
+- **Búsqueda:** constructor de ecuaciones para 8 bases, recuento en vivo de PubMed, sugerencias MeSH y texto de métodos PRISMA-S.
+- **Importación:** RIS, BibTeX, PubMed/MEDLINE, Web of Science, CSV/XLS de Scopus y BVS/LILACS, y PDF. Detecta duplicados y busca citas hacia atrás y hacia delante.
+- **Cribado:** título/resumen y texto completo, atajos de teclado, etiquetas y orden por relevancia. Doble revisor con conflictos y kappa de Cohen, también con cada revisor en su propio equipo.
+- **Diagrama PRISMA 2020 / PRISMA-ScR** automático.
+- **Extracción:** visor de PDF con citas enlazadas a las variables y modo traslacional para estudios en animales.
+- **Riesgo de sesgo y lectura crítica:** RoB 2, ROBINS-I, NOS, CASP, JBI, QUADAS-2, AMSTAR 2, SYRCLE y SANRA.
+- **Síntesis:** metaanálisis con REML, DerSimonian-Laird o efecto fijo y Hartung-Knapp opcional; forest y funnel plot, Egger, subgrupos, sensibilidad y SWiM.
+- **Manuscrito:** secciones según PRISMA, plantillas de revistas y listas de chequeo. Exporta a Word, LaTeX y material suplementario.
+- **Referencias:** APA 7 y Vancouver, y verificación de DOI y retractaciones.
+- **Progreso:** cronograma.
+- **Copias:** historial de versiones.
+
+## Cómo usarlo
+
+Abre `index.html` desde un servidor web estático: cualquier alojamiento de archivos (GitHub Pages, Netlify, el servidor de tu universidad) o, en local, `npx serve`, `python -m http.server` o similar.
+No necesita compilación.
+
+## Pruebas
+
+```bash
+npm test        # o: node tests/run.js   (Node 18 o superior, sin dependencias)
+```
+
+Las pruebas cubren:
+
+- el metaanálisis, validado frente a metafor (R) con el ejemplo BCG; ver [metodos.html](metodos.html);
+- los importadores y la deduplicación de 10 000 registros;
+- las cuentas del diagrama PRISMA;
+- el kappa de Cohen;
+- la fusión de decisiones entre revisores.
+
+## Servicios externos y claves de API
+
+Las funciones en línea consultan NCBI E-utilities, OpenAlex y Crossref directamente desde el navegador.
+Desde 2026, OpenAlex sin clave tiene un presupuesto diario muy pequeño compartido por toda la red, así que se recomienda que cada usuario añada su clave gratuita en **Ajustes → Conexiones**.
+Las claves se guardan solo en el navegador del usuario.
+
+## Privacidad, términos y licencia
+
+- [Política de privacidad](privacidad.html)
+- [Términos de uso](terminos.html)
+- **Licencia:** [GNU AGPL-3.0](LICENSE). Puedes usar, estudiar, modificar y redistribuir RevisaLab libremente. Si ofreces una versión modificada a otras personas, también por internet, debes publicar su código fuente con la misma licencia.
+- Copyright © 2026 Brayan Alejandro Pabón Martinez.
+- Librerías de terceros: [vendor/LICENSES.md](vendor/LICENSES.md).
+
+## Cómo citar
+
+Ver `CITATION.cff`. Cita la versión que usaste. Cuando exista, usa el DOI de Zenodo de cada versión publicada.

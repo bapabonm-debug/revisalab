@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Política de privacidad · RevisaLab</title>
+<link rel="stylesheet" href="css/legal.css">
+</head>
+<body>
+<main class="legal">
+<p class="back"><a href="index.html">← Volver a RevisaLab</a></p>
+<h1>Política de privacidad</h1>
+<p class="meta">Versión 0.9 (beta) · Última actualización: 20 de diciembre de 2026</p>
+<p class="draft">Borrador para la versión beta. Conviene hacer que lo revise un profesional del derecho del país donde se publique RevisaLab antes de añadir cuentas de usuario o un servidor.</p>
+
+<h2>En resumen</h2>
+<ul>
+  <li><b>Tus datos no salen de tu navegador.</b> RevisaLab no tiene servidor propio, cuentas de usuario, publicidad ni herramientas de analítica o seguimiento.</li>
+  <li>Tu proyecto (registros, decisiones de cribado, extracción, manuscrito y PDF) se guarda en el almacenamiento local de tu navegador (IndexedDB) en tu propio equipo.</li>
+  <li>Solo cuando usas una función en línea se envía una <b>consulta</b> (términos de búsqueda, DOI o PMID) a servicios académicos públicos. Nunca se envían tus registros completos, tus decisiones ni tu manuscrito.</li>
+  <li>No usamos cookies.</li>
+</ul>
+
+<h2>1. Responsable</h2>
+<p>Brayan Alejandro Pabón Martinez (Bogotá, Colombia), con contacto en <a href="mailto:bapabonm@gmail.com">bapabonm@gmail.com</a>. Si RevisaLab se publica desde una institución, se aplica además su normativa de protección de datos.</p>
+
+<h2>2. Qué datos se tratan y dónde</h2>
+<table>
+<tr><th>Dato</th><th>Dónde se guarda</th><th>Quién puede verlo</th></tr>
+<tr><td>Proyecto: registros bibliográficos, decisiones, notas, extracción, riesgo de sesgo, manuscrito</td><td>IndexedDB de tu navegador</td><td>Solo tú, en ese navegador y ese equipo</td></tr>
+<tr><td>PDF adjuntos</td><td>IndexedDB de tu navegador</td><td>Solo tú</td></tr>
+<tr><td>Copias automáticas diarias (Versiones)</td><td>IndexedDB de tu navegador</td><td>Solo tú</td></tr>
+<tr><td>Claves de API y correo de contacto opcionales</td><td>localStorage de tu navegador; no se incluyen en las copias del proyecto</td><td>Solo tú; se envían únicamente al servicio al que pertenecen</td></tr>
+<tr><td>Archivos que descargas (copias .json/.zip, Word, LaTeX, paquetes y decisiones para otro revisor)</td><td>Donde tú los guardes</td><td>Las personas con quienes decidas compartirlos</td></tr>
+</table>
+<p>Si borras los datos de navegación de este sitio, o usas el modo incógnito, el proyecto se elimina. Descarga copias con regularidad (Ajustes → Copia completa).</p>
+
+<h2>3. Servicios externos que se consultan</h2>
+<p>Al usar ciertas funciones, tu navegador se conecta directamente a estos servicios, que reciben tu dirección IP y la consulta, según sus propias políticas:</p>
+<table>
+<tr><th>Servicio</th><th>Para qué</th><th>Qué se envía</th></tr>
+<tr><td>NCBI E-utilities (Biblioteca Nacional de Medicina de EE. UU.)</td><td>Recuento de resultados en PubMed, sugerencias MeSH, importación directa desde PubMed y enlaces a PubMed Central</td><td>La ecuación de búsqueda o los PMID; tu clave y correo si los configuraste</td></tr>
+<tr><td>OpenAlex (OurResearch)</td><td>Búsqueda de citas, texto completo en acceso abierto, verificación de DOI y retractaciones</td><td>DOI, PMID o identificadores de OpenAlex; tu clave si la configuraste</td></tr>
+<tr><td>Crossref</td><td>Completar datos a partir de un DOI</td><td>El DOI; tu correo si lo configuraste</td></tr>
+<tr><td>Editoriales y repositorios</td><td>Descargar el PDF de acceso abierto, si el servidor lo permite</td><td>La petición del archivo</td></tr>
+</table>
+<p>Puedes usar RevisaLab sin estas funciones: importar archivos, cribar, extraer, evaluar el sesgo, analizar y escribir funcionan sin conexión a servicios externos.</p>
+
+<h2>4. Alojamiento del sitio</h2>
+<p>RevisaLab se aloja en GitHub Pages, un servicio de GitHub Inc. (Estados Unidos). Como cualquier sitio web, GitHub puede registrar la dirección IP y la fecha de acceso con fines técnicos y de seguridad, según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>. Esos registros no contienen el contenido de tus proyectos, y el responsable de RevisaLab no tiene acceso a ellos.</p>
+
+<h2>5. Tus derechos</h2>
+<p>Como tus datos no se guardan en ningún servidor de RevisaLab, tú tienes el control completo: puedes consultarlos, exportarlos o borrarlos en cualquier momento desde la propia aplicación o borrando los datos del sitio en tu navegador. Para ejercer derechos ante los servicios externos (NCBI, OpenAlex, Crossref), dirígete a ellos. Para cualquier duda sobre esta política, escribe a <a href="mailto:bapabonm@gmail.com">bapabonm@gmail.com</a>.</p>
+<p>Esta política se ha redactado teniendo en cuenta el Reglamento General de Protección de Datos de la UE, la Ley Federal de Protección de Datos Personales en Posesión de los Particulares de México (2025), la Ley 1581 de 2012 de Colombia, la Ley 25.326 de Argentina, la LGPD de Brasil y la Ley 19.628 de Chile (y su reforma por la Ley 21.719, aplazada al 15 de octubre de 2027).</p>
+
+<h2>6. Datos de personas en tus proyectos</h2>
+<p>RevisaLab está pensada para datos bibliográficos publicados. No introduzcas datos personales de pacientes o participantes. Si tu revisión usa datos individuales no publicados, eres responsable de su tratamiento conforme a la normativa y a la aprobación ética aplicables.</p>
+
+<h2>7. Cambios</h2>
+<p>Si esta política cambia, se publicará aquí la nueva versión con su fecha. Si en el futuro se ofrecen cuentas o sincronización en la nube, serán opcionales y se informará antes de activarlas.</p>
+</main>
+</body>
+</html>

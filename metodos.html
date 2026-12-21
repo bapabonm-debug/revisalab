@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Métodos estadísticos y validación · RevisaLab</title>
+<link rel="stylesheet" href="css/legal.css">
+</head>
+<body>
+<main class="legal">
+<p class="back"><a href="index.html">← Volver a RevisaLab</a></p>
+<h1>Métodos estadísticos y validación</h1>
+<p class="meta">RevisaLab 0.9.0-beta · 20 de diciembre de 2026 · Código: <code>js/meta.js</code> · Pruebas: <code>tests/</code> (<code>npm test</code>)</p>
+
+<h2>1. Validación frente a metafor</h2>
+<p>El motor de metaanálisis se comprueba en cada cambio con una batería automática que reproduce el ejemplo de referencia de metafor (R): los 13 ensayos de la vacuna BCG (<code>dat.bcg</code>; Colditz et al., 1994), con el riesgo relativo en escala logarítmica. Los valores de referencia proceden de la documentación de metafor y de Viechtbauer (2010), <i>J Stat Softw</i> 36(3), y están redondeados a 4 decimales; RevisaLab debe coincidir con una diferencia menor de 0,00005.</p>
+<table>
+<tr><th>Modelo</th><th>Parámetro</th><th class="num">metafor</th><th>RevisaLab</th></tr>
+<tr><td rowspan="5">Efectos aleatorios, REML</td><td>log RR combinado</td><td class="num">−0,7145</td><td class="ok">coincide</td></tr>
+<tr><td>Error estándar</td><td class="num">0,1798</td><td class="ok">coincide</td></tr>
+<tr><td>IC 95 %</td><td class="num">−1,0669 a −0,3622</td><td class="ok">coincide</td></tr>
+<tr><td>τ²</td><td class="num">0,3132</td><td class="ok">coincide</td></tr>
+<tr><td>Q (gl = 12)</td><td class="num">152,2330</td><td class="ok">coincide</td></tr>
+<tr><td rowspan="3">Efectos aleatorios, DerSimonian-Laird</td><td>log RR combinado</td><td class="num">−0,7141</td><td class="ok">coincide</td></tr>
+<tr><td>τ² · I²</td><td class="num">0,3088 · 92,12 %</td><td class="ok">coincide</td></tr>
+<tr><td>IC 95 %</td><td class="num">−1,0644 a −0,3638</td><td class="ok">coincide</td></tr>
+<tr><td rowspan="2">Efecto fijo (varianza inversa)</td><td>log RR combinado · EE</td><td class="num">−0,4303 · 0,0405</td><td class="ok">coincide</td></tr>
+<tr><td>IC 95 %</td><td class="num">−0,5097 a −0,3509</td><td class="ok">coincide</td></tr>
+<tr><td rowspan="2">REML + Hartung-Knapp (<code>test="knha"</code>)</td><td>EE · t · p</td><td class="num">0,1808 · −3,9522 · 0,0019</td><td class="ok">coincide</td></tr>
+<tr><td>IC 95 % (t, 12 gl)</td><td class="num">−1,1084 a −0,3206</td><td class="ok">coincide</td></tr>
+</table>
+<p>También se prueban: la g de Hedges con la corrección exacta, la corrección de continuidad, la recuperación del error estándar a partir de un IC, las distribuciones normal, t y χ² frente a valores de tablas, la prueba de Egger frente a una regresión independiente y el kappa de Cohen con un ejemplo de manual.</p>
+<p><b>Diferencia conocida:</b> con REML, RevisaLab informa el I² de Higgins y Thompson, (Q − gl)/Q = 92,12 %, igual que RevMan. metafor informa τ²/(τ² + s²) = 92,22 %. Con DerSimonian-Laird ambas definiciones coinciden.</p>
+
+<h2>2. Tamaños del efecto</h2>
+<p>Para cada estudio <i>i</i> se calcula el efecto <i>y<sub>i</sub></i> y su varianza <i>v<sub>i</sub></i>. Las medidas de razón (RR, OR, HR) se analizan en escala logarítmica y se presentan exponenciadas.</p>
+<table>
+<tr><th>Medida</th><th>Efecto</th><th>Varianza</th></tr>
+<tr><td>Riesgo relativo</td><td>ln[(a/n₁)/(c/n₂)]</td><td>1/a − 1/n₁ + 1/c − 1/n₂</td></tr>
+<tr><td>Odds ratio</td><td>ln[(a·d)/(b·c)]</td><td>1/a + 1/b + 1/c + 1/d</td></tr>
+<tr><td>Diferencia de riesgos</td><td>p₁ − p₂</td><td>p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂</td></tr>
+<tr><td>Diferencia de medias</td><td>m₁ − m₂</td><td>s₁²/n₁ + s₂²/n₂</td></tr>
+<tr><td>g de Hedges</td><td>J·(m₁ − m₂)/s<sub>p</sub>, con J = Γ(m/2)/[√(m/2)·Γ((m−1)/2)], m = n₁ + n₂ − 2</td><td>(n₁ + n₂)/(n₁n₂) + g²/[2(n₁ + n₂)]</td></tr>
+<tr><td>Efecto + IC 95 %</td><td>valor (o su logaritmo)</td><td>[(lím. sup. − lím. inf.)/3,92]²</td></tr>
+</table>
+<p>Si en un estudio con RR u OR alguna celda vale cero, se suma 0,5 a las cuatro celdas. Los estudios sin eventos en ningún grupo se excluyen del RR y del OR.</p>
+
+<h2>3. Combinación de estudios</h2>
+<p class="f">Efecto fijo:      w_i = 1/v_i,   μ = Σ w_i y_i / Σ w_i,   EE(μ) = 1/√(Σ w_i)
+Q de Cochran:     Q = Σ w_i (y_i − μ_FE)²,  gl = k − 1
+DerSimonian-Laird: τ² = max{0, (Q − gl) / [Σ w_i − Σ w_i² / Σ w_i]}
+REML:             iteración de punto fijo  τ² = Σ w_i*² [(y_i − μ)² − v_i] / Σ w_i*² + 1/Σ w_i*,  w_i* = 1/(v_i + τ²)
+                  (arranca en el valor de DL; tolerancia 1e−10; τ² truncado en 0)
+Efectos aleatorios: w_i* = 1/(v_i + τ²),  IC 95 % = μ ± 1,96·EE
+Hartung-Knapp:    EE_HK = √{ Σ w_i* (y_i − μ)² / [(k − 1) Σ w_i*] },  IC = μ ± t(0,975; k−1)·EE_HK
+I² = max{0, (Q − gl)/Q} × 100
+Intervalo de predicción (k ≥ 3): μ ± t(0,975; k−2)·√(τ² + EE²)   (Higgins et al., 2009)</p>
+
+<h2>4. Otros análisis</h2>
+<ul>
+<li><b>Subgrupos:</b> cada subgrupo se combina con el mismo modelo; la diferencia entre subgrupos se contrasta con Q<sub>entre</sub> = Σ W<sub>g</sub>(μ<sub>g</sub> − μ̄)², con W<sub>g</sub> = 1/EE<sub>g</sub>² y G − 1 gl.</li>
+<li><b>Sensibilidad (dejar uno fuera):</b> se repite el análisis excluyendo cada estudio.</li>
+<li><b>Prueba de Egger:</b> regresión por mínimos cuadrados de y<sub>i</sub>/EE<sub>i</sub> sobre 1/EE<sub>i</sub>; se contrasta el intercepto con una t de k − 2 gl. Con menos de 10 estudios tiene poca potencia.</li>
+<li><b>SWiM:</b> recuento de la dirección del efecto y prueba de signos binomial bilateral.</li>
+<li><b>Kappa de Cohen:</b> κ = (p<sub>o</sub> − p<sub>e</sub>)/(1 − p<sub>e</sub>), sobre los registros evaluados por ambos revisores. Interpretación: Landis y Koch (1977).</li>
+</ul>
+
+<h2>5. Deduplicación</h2>
+<ol>
+<li>Se fusionan los registros con el mismo DOI normalizado o el mismo PMID.</li>
+<li>Se fusionan los títulos idénticos tras normalizar (minúsculas, sin acentos ni puntuación) si el año difiere como mucho en 1 y no tienen DOI distintos.</li>
+<li>Se comparan títulos vecinos en dos ordenaciones (normal e inversa) con el coeficiente de Dice sobre bigramas. Con similitud ≥ 0,95, año compatible y mismo primer autor, se fusionan; entre 0,82 y 0,95 quedan como <i>posibles duplicados</i> para revisión manual.</li>
+<li>Nunca se fusionan dos registros con DOI distintos, y las decisiones manuales («no es duplicado») se respetan siempre.</li>
+</ol>
+<p>Se conserva el registro más completo (resumen, DOI, PDF…), se completan sus campos vacíos con los del duplicado y se anota en qué otras bases aparecía.</p>
+
+<h2>6. Diagrama PRISMA 2020</h2>
+<p>Las cuentas se calculan a partir de las decisiones: identificados por base de datos y registro, duplicados eliminados, cribados, excluidos en título/resumen, buscados a texto completo, no recuperados, evaluados, excluidos con su motivo e incluidos. Los registros de otros métodos (búsqueda de citas, webs, expertos) van en la columna derecha. Las pruebas automáticas comprueban que cribados − excluidos = buscados y que evaluados − excluidos = incluidos.</p>
+
+<h2>7. Limitaciones conocidas</h2>
+<ul>
+<li>No se ofrecen todavía metaanálisis de proporciones, de diagnóstico (bivariado), en red ni de datos individuales; para ellos, usa metafor, mada o netmeta.</li>
+<li>El estimador REML se valida con el ejemplo BCG; en metaanálisis con muy pocos estudios (k = 2–3), τ² es muy imprecisa con cualquier método.</li>
+<li>La deduplicación es automática, pero conviene revisar los posibles duplicados antes del cribado.</li>
+</ul>
+<h3>Referencias</h3>
+<p class="meta">Viechtbauer W. Conducting meta-analyses in R with the metafor package. J Stat Softw. 2010;36(3):1–48. · DerSimonian R, Laird N. Control Clin Trials. 1986;7:177–88. · IntHout J, Ioannidis JP, Borm GF. BMC Med Res Methodol. 2014;14:25. · Higgins JPT, Thompson SG, Spiegelhalter DJ. J R Stat Soc A. 2009;172:137–59. · Egger M et al. BMJ. 1997;315:629–34. · Page MJ et al. BMJ. 2021;372:n71.</p>
+</main>
+</body>
+</html>

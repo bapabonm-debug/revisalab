@@ -1,0 +1,19 @@
+FN Clarivate Analytics Web of Science
+VR 1.0
+PT J
+AU Garcia, MJ
+   Smith, JA
+AF Garcia, Maria Jose
+   Smith, John A.
+TI Aerobic exercise and blood pressure in adults with hypertension: a
+   randomized controlled trial
+SO JOURNAL OF HYPERTENSION
+PY 2020
+VL 38
+IS 4
+BP 712
+EP 720
+DI 10.1097/HJH.0000000000002345
+ER
+
+EF
