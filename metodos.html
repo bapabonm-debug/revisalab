@@ -11,10 +11,20 @@
 <main class="legal">
 <p class="back"><a href="index.html">← Volver a RevisaLab</a></p>
 <h1>Métodos estadísticos y validación</h1>
-<p class="meta">RevisaLab 0.9.0-beta · 20 de diciembre de 2026 · Código: <code>js/meta.js</code> · Pruebas: <code>tests/</code> (<code>npm test</code>)</p>
+<p class="meta">RevisaLab 0.9.0-beta · 21 de diciembre de 2026 · Código: <code>js/meta.js</code> · Pruebas: <code>tests/</code> (<code>npm test</code>)</p>
 
 <h2>1. Validación frente a metafor</h2>
-<p>El motor de metaanálisis se comprueba en cada cambio con una batería automática que reproduce el ejemplo de referencia de metafor (R): los 13 ensayos de la vacuna BCG (<code>dat.bcg</code>; Colditz et al., 1994), con el riesgo relativo en escala logarítmica. Los valores de referencia proceden de la documentación de metafor y de Viechtbauer (2010), <i>J Stat Softw</i> 36(3), y están redondeados a 4 decimales; RevisaLab debe coincidir con una diferencia menor de 0,00005.</p>
+<p>En cada cambio del código, GitHub Actions ejecuta metafor en R y compara sus resultados con los de RevisaLab. La diferencia debe ser menor de <b>0,000001</b> (relativa en valores mayores que 1). La última referencia guardada se calculó con metafor 5.2.1 y R 4.6.2.</p>
+<table>
+<tr><th>Datos</th><th>Medidas</th><th>Qué pone a prueba</th></tr>
+<tr><td><code>dat.bcg</code></td><td>RR, OR, RD</td><td>Heterogeneidad alta, subgrupos y análisis con solo 2 y 3 estudios</td></tr>
+<tr><td><code>dat.nielweise2007</code></td><td>RR, OR</td><td>Celdas con cero</td></tr>
+<tr><td><code>dat.normand1999</code></td><td>MD, g de Hedges</td><td>Datos continuos</td></tr>
+<tr><td><code>dat.hackshaw1998</code></td><td>OR</td><td>Efectos introducidos como estimación e IC 95 %</td></tr>
+</table>
+<p>En cada análisis se comparan el efecto y la varianza por estudio y, con REML, DerSimonian-Laird, Hartung-Knapp y efecto fijo, la estimación, el error estándar, el IC 95 %, los valores p, τ², Q y el intervalo de predicción. También la prueba de Egger, «dejar uno fuera» y los subgrupos. El intervalo de predicción se calcula en R con la fórmula de Higgins et al. (2009) a partir de la τ² y el error estándar de metafor. El código está en <a href="https://github.com/bapabonm-debug/revisalab/blob/main/tests/metafor/generar.R">generar.R</a> y los resultados de cada ejecución, en <a href="https://github.com/bapabonm-debug/revisalab/actions/workflows/pruebas.yml">GitHub Actions</a>.</p>
+<h3>Ejemplo con valores publicados</h3>
+<p>Además, las pruebas reproducen el ejemplo publicado de metafor: los 13 ensayos de la vacuna BCG (<code>dat.bcg</code>; Colditz et al., 1994), con el riesgo relativo en escala logarítmica. Los valores de referencia proceden de la documentación de metafor y de Viechtbauer (2010), <i>J Stat Softw</i> 36(3), y están redondeados a 4 decimales; RevisaLab debe coincidir con una diferencia menor de 0,00005.</p>
 <table>
 <tr><th>Modelo</th><th>Parámetro</th><th class="num">metafor</th><th>RevisaLab</th></tr>
 <tr><td rowspan="5">Efectos aleatorios, REML</td><td>log RR combinado</td><td class="num">−0,7145</td><td class="ok">coincide</td></tr>
@@ -81,7 +91,7 @@ Intervalo de predicción (k ≥ 3): μ ± t(0,975; k−2)·√(τ² + EE²)   (H
 <h2>7. Limitaciones conocidas</h2>
 <ul>
 <li>No se ofrecen todavía metaanálisis de proporciones, de diagnóstico (bivariado), en red ni de datos individuales; para ellos, usa metafor, mada o netmeta.</li>
-<li>El estimador REML se valida con el ejemplo BCG; en metaanálisis con muy pocos estudios (k = 2–3), τ² es muy imprecisa con cualquier método.</li>
+<li>La validación cubre los casos descritos arriba, no todos los posibles. En metaanálisis con muy pocos estudios (k = 2–3), τ² es muy imprecisa con cualquier método.</li>
 <li>La deduplicación es automática, pero conviene revisar los posibles duplicados antes del cribado.</li>
 </ul>
 <h3>Referencias</h3>

@@ -1,5 +1,7 @@
 # RevisaLab
 
+[![Pruebas](https://github.com/bapabonm-debug/revisalab/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/bapabonm-debug/revisalab/actions/workflows/pruebas.yml)
+
 **Ecosistema en español para revisiones sistemáticas, de alcance (scoping) y narrativas**, de la pregunta al manuscrito, en un solo lugar y gratis.
 Versión **0.9.0-beta**.
 
@@ -22,6 +24,10 @@ RevisaLab funciona por completo en el navegador: no tiene servidor, cuentas ni a
 - **Progreso:** cronograma.
 - **Copias:** historial de versiones.
 
+## Siempre gratis
+
+El núcleo de RevisaLab será siempre gratuito: todo lo que funciona en tu navegador, desde la importación y el cribado hasta el metaanálisis y la exportación del manuscrito. Si algún día hay servicios de pago (por ejemplo, sincronización en la nube), serán opcionales y no quitarán funciones del núcleo.
+
 ## Cómo usarlo
 
 Abre `index.html` desde un servidor web estático: cualquier alojamiento de archivos (GitHub Pages, Netlify, el servidor de tu universidad) o, en local, `npx serve`, `python -m http.server` o similar.
@@ -35,11 +41,13 @@ npm test        # o: node tests/run.js   (Node 18 o superior, sin dependencias)
 
 Las pruebas cubren:
 
-- el metaanálisis, validado frente a metafor (R) con el ejemplo BCG; ver [metodos.html](metodos.html);
+- el metaanálisis, comparado con metafor (R) en 10 análisis de 4 conjuntos de datos; ver [metodos.html](metodos.html);
 - los importadores y la deduplicación de 10 000 registros;
 - las cuentas del diagrama PRISMA;
 - el kappa de Cohen;
 - la fusión de decisiones entre revisores.
+
+GitHub Actions las ejecuta en cada cambio y vuelve a calcular los valores de referencia con R y metafor.
 
 ## Servicios externos y claves de API
 
@@ -54,6 +62,10 @@ Las claves se guardan solo en el navegador del usuario.
 - **Licencia:** [GNU AGPL-3.0](LICENSE). Puedes usar, estudiar, modificar y redistribuir RevisaLab libremente. Si ofreces una versión modificada a otras personas, también por internet, debes publicar su código fuente con la misma licencia.
 - Copyright © 2026 Brayan Alejandro Pabón Martinez.
 - Librerías de terceros: [vendor/LICENSES.md](vendor/LICENSES.md).
+
+## Cómo contribuir
+
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) para avisar de un error o proponer un cambio.
 
 ## Cómo citar
 
