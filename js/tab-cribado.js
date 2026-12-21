@@ -36,6 +36,7 @@ TABS.push({
     if (CV.sort === 'rel') list = [...list].sort((a, b) => RS.get(b.id) - RS.get(a.id)); else if (CV.sort === 'year') list = [...list].sort((a, b) => String(b.year).localeCompare(String(a.year)));
     let cur = list.find(r => r.id === CV.cur) || list[0];
     CV.cur = cur ? cur.id : null;
+    const myReason = !cur ? '' : dual ? (((cur.votes || {}).ftReason || {})[A] || '') : cur.ftReason;
     const done = pool.length - counts.pending;
     const pct = pool.length ? Math.round(100 * done / pool.length) : 0;
     const tips = stage === 'ta'
@@ -137,7 +138,6 @@ TABS.push({
     const np = $('#nextPhase', v); if (np) np.onclick = () => { if (stage === 'ta') { S.screenStage = 'ft'; CV.filter = 'pending'; save(); render(); } else go('prisma'); };
     const ma = $('#maybeAll', v); if (ma) ma.onclick = () => { pool.filter(r => r.ta === 'maybe').forEach(r => r.ta = 'include'); save(); render(); toast('Dudosos enviados a texto completo'); };
     if (!cur) return;
-    const myReason = dual ? (((cur.votes || {}).ftReason || {})[A] || '') : cur.ftReason;
     const idx = list.indexOf(cur);
     const move = d => { const n = list[idx + d]; if (n) { CV.cur = n.id; render(); } };
     $('#prevR', v).onclick = () => move(-1); $('#nextR', v).onclick = () => move(1);

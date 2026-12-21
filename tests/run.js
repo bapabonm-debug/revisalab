@@ -11,7 +11,7 @@ const results = [];
 const ctx = {
   console, setTimeout, clearTimeout, Promise, Math, JSON, Date, Map, Set, Intl,
   // mínimos de navegador que tocan los módulos al cargarse (no se usan en las pruebas)
-  document: { querySelector: () => null, querySelectorAll: () => [], createElement: () => ({ style: {} }) },
+  document: { querySelector: () => null, querySelectorAll: () => [], createElement: () => ({ style: {} }), addEventListener() { } }, addEventListener() { }, pdfjsLib: { GlobalWorkerOptions: {} },
   indexedDB: null, localStorage: { getItem: () => null, setItem() { }, removeItem() { } }, navigator: {},
   __results: results
 };
@@ -24,7 +24,6 @@ function eq(a, b, msg) { if (a !== b) throw new Error((msg ? msg + ': ' : '') + 
 function near(a, b, tol, msg) { if (!(Math.abs(a - b) <= tol)) throw new Error((msg ? msg + ': ' : '') + 'esperado ' + b + ' ± ' + tol + ', obtenido ' + a); }
 function ok(c, msg) { if (!c) throw new Error(msg || 'condición falsa'); }
 function fixture(name) { return __fixtures[name]; }
-if (typeof screenPool === 'undefined') var screenPool = stage => uniqueRecords().filter(r => stage === 'ta' || r.ta === 'include');
 `;
 
 // librerías de terceros necesarias (copias locales en vendor/)
@@ -32,7 +31,8 @@ ctx.__fixtures = Object.fromEntries(fs.readdirSync(path.join(__dirname, 'fixture
 // resultados de metafor: los guardados o, en GitHub Actions, los recién calculados con R
 ctx.__metaforRef = read(process.env.METAFOR_REF || 'tests/metafor/referencia.json');
 const libs = ['vendor/papaparse.min.js'];
-const app = ['js/core.js', 'js/parsers.js', 'js/citations.js', 'js/meta.js', 'js/reviewers.js'];
+// los mismos módulos y en el mismo orden que index.html (salvo el arranque)
+const app = [...read('index.html').matchAll(/<script src="(js\/[^"]+)"/g)].map(m => m[1]).filter(f => f !== 'js/main.js');
 const tests = fs.readdirSync(__dirname).filter(f => f.endsWith('.test.js')).sort();
 
 libs.forEach(l => vm.runInContext(read(l), ctx, { filename: l }));
